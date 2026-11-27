@@ -1,0 +1,874 @@
+/* Yoga Story - vlastní styly pro Shoptet */
+
+/* Rozcestník jógových karet */
+.ys-pick {
+  max-width: 920px;
+  margin: 0 0 28px;
+}
+
+.ys-pick h2 {
+  margin: 0 0 10px;
+}
+
+.ys-pick-kicker {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-primary, #2f5d50);
+  margin: 0 0 6px;
+}
+
+.ys-pick-title {
+  font-family: var(--template-headings-font, inherit);
+  font-size: 1.35em;
+  line-height: 1.25;
+  margin: 0 0 10px !important;
+}
+
+.category-perex .ys-pick-grid,
+.category-perex .ys-pick-both-wrap,
+.ys-pick-grid,
+.ys-pick-both-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  border: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 16px 0 !important;
+  margin: 0 0 16px !important;
+  background: transparent !important;
+}
+
+.ys-pick-grid td.ys-pick-card,
+.ys-pick-both-wrap td.ys-pick-both {
+  width: 50%;
+  vertical-align: top;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .08) !important;
+  border-radius: 8px;
+  padding: 22px 20px 16px !important;
+}
+
+.ys-pick-both-wrap {
+  border-spacing: 0 !important;
+}
+
+.ys-pick-both-wrap td.ys-pick-both {
+  width: 100%;
+  background: rgba(47, 93, 80, .06);
+  border: 1px dashed var(--color-primary, #2f5d50) !important;
+}
+
+.ys-pick-card p,
+.ys-pick-both p {
+  margin: 0 0 12px !important;
+}
+
+.ys-pick-cta {
+  margin: 16px 0 0 !important;
+}
+
+.ys-pick-note {
+  opacity: .8;
+  font-size: .95em;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .ys-pick-grid,
+  .ys-pick-both-wrap {
+    border-spacing: 0 12px !important;
+  }
+
+  .ys-pick-grid tr,
+  .ys-pick-both-wrap tr,
+  .ys-pick-grid td.ys-pick-card,
+  .ys-pick-both-wrap td.ys-pick-both {
+    display: block !important;
+    width: 100% !important;
+  }
+}
+
+/* Tlačítka se zaoblenými rohy */
+.btn:not(.cart-count),
+.compact-form .form-control,
+.pagination > a,
+.pagination > strong,
+a.login-btn {
+  border-radius: 30px;
+}
+
+/* Trvalé zobrazení pole pro slevový kupon */
+.discount-coupon:not(.uplatneno) form {
+  display: block;
+  margin-top: 0;
+}
+
+.kupon-odkaz {
+  display: none;
+}
+
+iframe {
+  border: none;
+}
+
+.p-short-description {
+  font-size: 1.1em !important;
+  margin-top: 16px;
+  line-height: 1.6em;
+}
+
+.type-detail .shp-tabs-wrapper .basic-description h3:first-child {
+  font-size: .9em;
+  letter-spacing: 0;
+}
+
+.basic-description {
+  font-size: 16px;
+}
+
+.fvDoplnek-text .common_price {
+  padding-left: 1em;
+  text-decoration: line-through;
+  color: crimson !important;
+  font-weight: bold;
+}
+
+/* Font textu */
+.external-fonts-loaded,
+.blank-mode,
+body,
+html,
+.external-fonts-loaded body,
+body.blank-mode,
+.product-appendix,
+.empty-content-404 h1,
+.dropdown-menu > li > a,
+.header-top .btn.cart-count .cart-price,
+.news-item-widget h5,
+.header-top .oblibeneBtn em,
+.navigation-buttons > a[data-target="cart"] i {
+  font-family: 'Source Sans 3', sans-serif !important;
+}
+
+/* Font nadpisů */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.navigation-in a,
+.price strong,
+.products-block.products .p .price span,
+.btn:not(.cart-count),
+a.btn:not(.cart-count),
+.fav-cat li a,
+.user-action-tabs li a,
+.cart-widget .popup-widget-inner::before,
+.cart-widget-product-name a,
+.quantity .increase::before,
+.quantity .decrease::before,
+.cart-widget-product > span,
+.search-whisperer ul::before,
+.search-whisperer .p-info span,
+.search-whisperer .price,
+.search-box::before,
+.search-whisperer-documents a,
+.box-bg-variant .categories a,
+.box-filters::before,
+.param-filter-top::before,
+.subcategories.with-image li a .text,
+.name,
+.category-header label,
+.pagination > a,
+.pagination > strong,
+.search-results-groups #search-group-categories .search-results-group-list ul li a,
+.availability-value,
+.price-final,
+.p-gifts-heading,
+.p-gift-name,
+.shp-tabs-holder ul.shp-tabs li a,
+.all-param span,
+#productsAlternative::before,
+.rate-average,
+.vote-form::before,
+#variants::before,
+.var-dostupnost,
+.variant-name,
+.vote-title,
+ol.cart-header li a,
+ol.cart-header li strong,
+.cart-table tr td.p-name a,
+.price-wrapper,
+a.cart-related-name,
+.empty-cart-boxes ul li a,
+.payment-info,
+.payment-shipping-price,
+.cart-item-name,
+.cart-item-price,
+.order-summary-item.helper,
+.recapitulation-single,
+.reca-number,
+.id--15 .cart-table .p-name,
+.id--15 .cart-table .p-price,
+#register-form > fieldset .form-group:not(.consents) label,
+a.login-btn.facebook,
+a.login-btn.google,
+a.login-btn.seznam,
+ul.manufacturers ul li,
+.search-whisperer-empty,
+.menu-helper > ul > li a,
+.filtrovat,
+.tab-mobil,
+.free-gift-name,
+.id--9 .free-product-gifts-wrapper::before,
+.vote-form > form::before,
+#footer .contact-box::before {
+  font-family: 'Source Serif 4', sans-serif !important;
+}
+
+/* jg-media.eu - nastavení galerie */
+:root {
+  --gallery-arrow-opacity: .75;
+  --gallery-radius: 0;
+  --gallery-arrow-background: var(--color-primary);
+  --gallery-play-background: var(--color-secondary);
+  --gallery-arrow-color: #fff;
+  --gallery-main-border-color: transparent;
+  --gallery-thumbnail-border-color: transparent;
+  --gallery-thumbnail-border-color-active: var(--color-primary);
+}
+
+/* Bannery na hlavní stránce (HTML bannery, prefix ysb-) */
+.ysb {
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  color: #101721;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ysb * {
+  box-sizing: border-box;
+}
+
+.ysb p {
+  margin: 0;
+}
+
+.ysb a {
+  text-decoration: none;
+}
+
+/* Banner celý jako odkaz: bez podtržení (Shoptet na mobilu odkazy podtrhává) */
+a.ysb,
+a.ysb:hover,
+a.ysb:focus,
+a.ysb:visited {
+  text-decoration: none !important;
+}
+
+.ysb-eyebrow {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #3F8175;
+  margin: 0 0 14px !important;
+}
+
+.ysb-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  color: #101721;
+  letter-spacing: -.01em;
+}
+
+.ysb-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color .2s, color .2s;
+}
+
+.ysb-btn--main {
+  background: #3F8175;
+  color: #fff !important;
+}
+
+.ysb-btn--main:hover {
+  background: #346b61;
+}
+
+.ysb-btn--line {
+  padding: 12px 26px;
+  border: 2px solid #3F8175;
+  color: #3F8175 !important;
+}
+
+.ysb-btn--line:hover {
+  background: #3F8175;
+  color: #fff !important;
+}
+
+.ysb-hero {
+  display: grid !important;
+  grid-template-columns: 1.05fr 1fr;
+  background: #F7EFE6;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 440px;
+}
+
+.ysb-hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 44px 44px 52px;
+}
+
+.ysb-hero .ysb-title {
+  font-size: 52px;
+  line-height: 56px;
+  margin: 0 0 18px;
+}
+
+.ysb-hero__lead {
+  font-size: 18px;
+  line-height: 28px;
+  max-width: 30em;
+  margin: 0 0 28px !important;
+}
+
+.ysb-hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ysb-hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 28px !important;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ysb-hero__trust b {
+  font-weight: 700;
+}
+
+.ysb-hero__trust a {
+  color: #101721 !important;
+}
+
+.ysb-hero__trust a:hover {
+  text-decoration: underline;
+}
+
+.ysb-stars {
+  color: #F0B556;
+  letter-spacing: 1px;
+}
+
+.ysb-hero__img {
+  position: relative;
+  display: block;
+  min-height: 300px;
+  background: #F8C2B8;
+}
+
+.ysb-hero__img img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+}
+
+.ysb-mini {
+  display: grid !important;
+  grid-template-columns: 1fr 44%;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 210px;
+  height: 100%;
+  background: #F7EFE6;
+  color: #101721;
+}
+
+.ysb-mini--green {
+  background: #3F8175;
+  color: #fff;
+}
+
+.ysb-mini__text > span {
+  display: block;
+}
+
+.ysb-mini__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 22px 26px 28px;
+}
+
+.ysb-mini .ysb-title {
+  font-size: 27px;
+  line-height: 31px;
+  margin: 0 0 8px;
+}
+
+.ysb-mini--green .ysb-title {
+  color: #F7EFE6;
+}
+
+.ysb-mini--green .ysb-eyebrow {
+  color: #fff;
+}
+
+.ysb-mini__lead {
+  font-size: 15px;
+  line-height: 22px;
+  margin: 0 0 14px !important;
+}
+
+.ysb-mini__link {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #3F8175;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ysb-mini--green .ysb-mini__link {
+  color: #fff;
+}
+
+.ysb-mini__img {
+  position: relative;
+  display: block !important;
+  min-height: 100%;
+}
+
+.ysb-mini__img img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+}
+
+.ysb-mini:hover .ysb-mini__link {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 991px) {
+  .ysb-hero__text {
+    padding: 36px 30px 32px 34px;
+  }
+
+  .ysb-hero .ysb-title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .ysb-mini {
+    grid-template-columns: 1fr 38%;
+  }
+
+  .ysb-mini .ysb-title {
+    font-size: 23px;
+    line-height: 27px;
+  }
+
+  .ysb-mini__lead {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ysb-eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .ysb-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  .ysb-hero__img {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 4/3;
+  }
+
+  .ysb-hero__text {
+    padding: 26px 22px 26px;
+  }
+
+  .ysb-hero .ysb-title {
+    font-size: 33px;
+    line-height: 37px;
+    margin-bottom: 12px;
+  }
+
+  .ysb-hero__lead {
+    font-size: 16px;
+    line-height: 25px;
+    margin-bottom: 22px !important;
+  }
+
+  .ysb-hero__btns {
+    flex-direction: column;
+  }
+
+  .ysb-hero__btns .ysb-btn {
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .ysb-hero__trust {
+    margin-top: 22px !important;
+    font-size: 13px;
+  }
+
+  .ysb-mini {
+    grid-template-columns: 1fr 40%;
+    min-height: 170px;
+    margin-bottom: 12px;
+  }
+
+  .ysb-mini__text {
+    padding: 20px 14px 20px 20px;
+  }
+
+  .ysb-mini .ysb-title {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .ysb-mini__lead {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* Uvítací sekce na hlavní stránce (úvodní text, stejný styl jako bannery) */
+.container > .welcome-wrapper:has(.ysb-welcome) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  background: #F7EFE6;
+  border-radius: 24px;
+  overflow: hidden;
+  margin: 0 0 40px;
+}
+
+.container > .welcome-wrapper:has(.ysb-welcome) .welcome,
+.container > .welcome-wrapper:has(.ysb-welcome) .welcome > div:not(.h1) {
+  display: contents !important;
+}
+
+.container > .welcome-wrapper:has(.ysb-welcome) .welcome > .h1 {
+  display: none !important;
+}
+
+.container > .welcome-wrapper .ysb-welcome {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  margin: 0 !important;
+  padding: 48px 32px 48px 52px !important;
+}
+
+.container > .welcome-wrapper:has(.ysb-welcome) .welcome-img {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 24px 24px 0 0;
+}
+
+.container > .welcome-wrapper:has(.ysb-welcome) .welcome-img img {
+  display: block;
+  width: 100%;
+  max-width: 520px !important;
+  height: auto;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.ysb-welcome .ysb-title {
+  font-size: 44px;
+  line-height: 48px;
+  margin: 0 0 16px !important;
+}
+
+.ysb-welcome__lead {
+  font-size: 18px;
+  line-height: 28px;
+  margin: 0 0 14px !important;
+  max-width: 32em;
+}
+
+.ysb-welcome__sign {
+  margin: 10px 0 20px !important;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ysb-welcome .ysb-welcome__sign .ysb-title {
+  display: block;
+  font-size: 22px;
+  line-height: 28px;
+  margin: 0 !important;
+}
+
+@media (max-width: 991px) {
+  .container > .welcome-wrapper .ysb-welcome {
+    padding: 36px 24px 36px 34px !important;
+  }
+
+  .ysb-welcome .ysb-title {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container > .welcome-wrapper:has(.ysb-welcome) {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+    margin: 0 0 24px;
+  }
+
+  .container > .welcome-wrapper .ysb-welcome {
+    padding: 28px 22px 4px !important;
+  }
+
+  .ysb-welcome .ysb-title {
+    font-size: 30px;
+    line-height: 34px;
+    margin-bottom: 12px !important;
+  }
+
+  .ysb-welcome__lead {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .ysb-welcome .ysb-btn {
+    display: block;
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .container > .welcome-wrapper:has(.ysb-welcome) .welcome-img {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 8px 12px 0;
+  }
+}
+
+/* =========================================================
+   YOGA STORY – POPISKY PRODUKTŮ (.ysp)  v1.2 · 2026-11
+   Náhrada za Pageflow. Vložit na konec yoga-story-custom-1.css.
+   Všechna pravidla platí jen uvnitř .ysp, nic jiného neovlivní.
+   ========================================================= */
+
+/* --- Stránka produktu, která má popisek .ysp --- */
+.basic-description:has(.ysp) > h3.popis-nadpis,
+.basic-description:has(.ysp) > h4 { display: none !important; }
+#tab-content:has(.ysp) .extended-description { display: none !important; }
+@media (min-width: 1200px) { .basic-description:has(.ysp) { padding-right: 0 !important; } }
+
+/* --- Základ --- */
+.ysp {
+  --ysp-ink: #24242E;
+  --ysp-text: #3d3d3d;
+  --ysp-green: #3F8175;
+  --ysp-btn: #287978;
+  --ysp-btn-hover: #1f6261;
+  --ysp-icon: #257573;
+  --ysp-sand: #F8EDDF;
+  --ysp-sand-2: #F3E9DD;
+  --ysp-radius: 25px;
+  --ysp-noise: url('https://www.yogastory.cz/user/documents/upload/Pageflow/images/f3e3bbd0-ec86-4090-b9cd-bbecf6ee9ab3-light-noise-1920x1200-1.webp');
+  --ysp-band: url('https://www.yogastory.cz/user/documents/upload/Pageflow/images/7acdb9f5-deaa-4799-afd7-2704db39abb1-retreat-bcgr-img-1.webp');
+  display: flex; flex-direction: column;
+  font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.55;
+  color: var(--ysp-text);
+}
+.ysp *, .ysp *::before, .ysp *::after { box-sizing: border-box; }
+.ysp p { margin: 0 0 .9em !important; }
+.ysp p:last-child { margin-bottom: 0 !important; }
+.ysp a:not(.ysp-btn) { color: var(--ysp-btn); text-decoration: underline; text-underline-offset: 2px; }
+
+/* --- Sekce a pozadí --- */
+.ysp-sec { position: relative; padding: 56px 20px; }
+.ysp-sec--noise { background: var(--ysp-noise) center / cover no-repeat; }
+.ysp-sec--sand  { background: var(--ysp-sand); }
+.ysp-sec--tight { padding-top: 16px; }
+.ysp-wrap { max-width: 1000px; margin: 0 auto; }
+
+/* Úvodní blok s vlnou dole */
+.ysp-hero { padding: 44px 20px 90px; background: var(--ysp-noise) center / cover no-repeat; }
+.ysp-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 79px;
+  background: #fff; transform: rotate(180deg); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.ysp-hero .ysp-wrap { position: relative; z-index: 1; }
+
+/* Pás s velkým nadpisem */
+.ysp-band { padding: 58px 20px 54px; background: var(--ysp-band) center / auto no-repeat; text-align: center; }
+
+/* --- Mřížka text + obrázek --- */
+.ysp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.ysp-grid--media-left > .ysp-media { order: -1; }
+.ysp-grid--top { align-items: start; }
+.ysp-text, .ysp-media { min-width: 0; }
+.ysp-wrap > .ysp-text { max-width: 760px; margin: 0 auto; } /* blok bez obrázku (v1.2) */
+
+/* --- Typografie --- */
+.ysp .ysp-h1, .ysp .ysp-h2, .ysp .ysp-display, .ysp .ysp-sub, .ysp .ysp-h3 {
+  font-family: 'Source Serif 4', serif !important; margin: 0 !important; text-transform: none; letter-spacing: 0;
+}
+.ysp .ysp-h1 { font-size: 54px !important; font-weight: 700 !important; line-height: 1.15; color: var(--ysp-ink); }
+.ysp .ysp-sub { font-size: 25px !important; font-weight: 400 !important; line-height: 1.3; color: var(--ysp-green); margin-top: 6px !important; }
+.ysp .ysp-h2 { font-size: 31px !important; font-weight: 700 !important; line-height: 1.2; color: var(--ysp-ink); margin-bottom: 18px !important; }
+.ysp .ysp-display { font-size: 60px !important; font-weight: 400 !important; line-height: 1.15; color: var(--ysp-green); }
+.ysp .ysp-h3 { font-size: 20px !important; font-weight: 700 !important; line-height: 1.35; color: #453d3d; }
+.ysp .ysp-lead { font-size: 19px; margin-top: 18px !important; }
+.ysp-center { text-align: center; }
+
+/* --- Obrázky --- */
+.ysp-img { display: block; width: 100%; height: auto; border-radius: var(--ysp-radius); }
+.ysp-img--cover { height: 460px; object-fit: cover; }
+
+/* --- Tlačítko do košíku --- */
+.ysp .ysp-btn {
+  display: inline-block; margin-top: 22px; padding: 12px 28px; border: 0; border-radius: 42px;
+  background: var(--ysp-btn); color: #fff !important; text-decoration: none !important;
+  font-family: 'Source Sans 3', sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2;
+  cursor: pointer; transition: background-color .2s ease;
+}
+.ysp .ysp-btn:hover { background: var(--ysp-btn-hover); }
+.ysp .ysp-btn:focus-visible { outline: 3px solid var(--ysp-green); outline-offset: 3px; }
+.ysp .ysp-btn.is-added { background: var(--ysp-green); }
+
+/* --- Čísla (3 sloupce) --- */
+.ysp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.ysp-stat-num { display: block; font-family: 'Source Serif 4', serif; font-size: 52px; font-weight: 700; line-height: 1; color: var(--ysp-green); }
+.ysp-stat-label { display: block; margin-top: 8px; font-size: 17px; color: var(--ysp-ink); }
+
+/* --- Odrážky: jednoduché --- */
+.ysp ul.ysp-list { list-style: none !important; margin: 0 0 1em !important; padding: 0 !important; display: flex; flex-direction: column; gap: 10px; }
+.ysp ul.ysp-list > li { position: relative; margin: 0 !important; padding: 0 0 0 26px !important; list-style: none !important; background: none !important; }
+.ysp ul.ysp-list > li::before {
+  content: ""; position: absolute; left: 0; top: .38em; width: 13px; height: 13px; background: var(--ysp-icon);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7.5 4.21v.01M4.21 7.5v.01M3 12v.01m1.21 4.49v.01m3.29 3.28v.01M12 21v.01m4.5-1.22v.01m3.29-3.3v.01M21 12v.01M19.79 7.5v.01m-3.29-3.3v.01M12 3v.01'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7.5 4.21v.01M4.21 7.5v.01M3 12v.01m1.21 4.49v.01m3.29 3.28v.01M12 21v.01m4.5-1.22v.01m3.29-3.3v.01M21 12v.01M19.79 7.5v.01m-3.29-3.3v.01M12 3v.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Odrážky: s nadpisem a ikonou šipky --- */
+.ysp ul.ysp-steps { list-style: none !important; margin: 6px 0 1.2em !important; padding: 0 !important; display: flex; flex-direction: column; gap: 14px; }
+.ysp ul.ysp-steps > li { position: relative; margin: 0 !important; padding: 0 0 0 44px !important; list-style: none !important; background: none !important; }
+.ysp ul.ysp-steps > li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; background: var(--ysp-icon);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 11l4 4l-4 4m4-4H8a4 4 0 0 1 0-8h1'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 11l4 4l-4 4m4-4H8a4 4 0 0 1 0-8h1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ysp-step-title { display: block; font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 700; line-height: 1.35; color: #453d3d; }
+.ysp-step-text { display: block; font-size: 16px; line-height: 1.5; margin-top: 2px; }
+
+/* --- Časté otázky --- */
+.ysp-faq { max-width: 760px; margin: 0 auto; }
+.ysp-faq-item { padding: 18px 0; border-top: 1px solid rgba(36, 36, 46, .12); }
+.ysp-faq-item:last-child { border-bottom: 1px solid rgba(36, 36, 46, .12); }
+.ysp-faq-item .ysp-h3 { margin-bottom: 6px !important; }
+
+/* --- Parametry --- */
+.ysp-params { padding: 32px 20px; background: var(--ysp-sand-2); text-align: center; }
+.ysp-params-logo { display: block; width: 52px; height: auto; margin: 0 auto 10px; }
+.ysp dl.ysp-dl { margin: 0 auto !important; display: inline-grid; grid-template-columns: auto auto; gap: 4px 16px; text-align: left; }
+.ysp dl.ysp-dl dt { margin: 0; font-weight: 600; color: var(--ysp-ink); }
+.ysp dl.ysp-dl dd { margin: 0; }
+
+/* --- Legenda skupin: barevné „karty“ místo odrážek (v1.1) ---
+   Barva se zapisuje třídou na <li>, ne prázdným <span> (editor Shoptetu prázdné značky maže). */
+.ysp ul.ysp-legend { list-style: none !important; margin: 4px 0 1em !important; padding: 0 !important; display: flex; flex-direction: column; gap: 12px; }
+.ysp ul.ysp-legend > li { display: flex; align-items: center; gap: 14px; margin: 0 !important; padding: 0 !important; list-style: none !important; background: none !important; }
+.ysp ul.ysp-legend > li::before {
+  content: ""; flex: 0 0 auto; width: 22px; height: 32px; border-radius: 4px; background: #ddd;
+  box-shadow: inset 0 0 0 1px rgba(36, 36, 46, .14), 0 1px 3px rgba(36, 36, 46, .14);
+}
+.ysp ul.ysp-legend > li.ysp-c-ruzova::before      { background: #E0629A; }
+.ysp ul.ysp-legend > li.ysp-c-modra::before       { background: #5DB0DB; }
+.ysp ul.ysp-legend > li.ysp-c-lososova::before    { background: #E09A7C; }
+.ysp ul.ysp-legend > li.ysp-c-pudrova::before     { background: #FFF2EE; }
+.ysp ul.ysp-legend > li.ysp-c-levandulova::before { background: #CFBFD6; }
+/* Čakry (v1.2) – barvy podle karet */
+.ysp ul.ysp-legend > li.ysp-c-cervena::before     { background: #A83237; }
+.ysp ul.ysp-legend > li.ysp-c-oranzova::before    { background: #CB7946; }
+.ysp ul.ysp-legend > li.ysp-c-zluta::before       { background: #DD984E; }
+.ysp ul.ysp-legend > li.ysp-c-zelena::before      { background: #88914C; }
+.ysp ul.ysp-legend > li.ysp-c-petrolejova::before { background: #6699A3; }
+.ysp ul.ysp-legend > li.ysp-c-indigova::before    { background: #48407A; }
+.ysp ul.ysp-legend > li.ysp-c-fialova::before     { background: #A6548B; }
+
+/* --- Citát z hodnocení zákazníka (v1.1) --- */
+.ysp-quote { max-width: 720px; margin: 0 auto; text-align: center; }
+.ysp-quote-stars { display: block; color: #F0B556; font-size: 20px; letter-spacing: 3px; }
+.ysp .ysp-quote-text { font-family: 'Source Serif 4', serif; font-size: 26px; font-style: italic; line-height: 1.4; color: var(--ysp-ink); margin: 10px 0 12px !important; }
+.ysp-quote-name { display: block; font-size: 16px; color: var(--ysp-text); }
+@media (max-width: 767px) { .ysp .ysp-quote-text { font-size: 22px; } }
+
+/* --- Tablet a mobil --- */
+@media (max-width: 1024px) {
+  .ysp .ysp-display { font-size: 48px !important; }
+}
+@media (max-width: 767px) {
+  .ysp { font-size: 17px; }
+  .ysp-sec { padding: 40px 14px; }
+  .ysp-hero { padding: 32px 14px 56px; }
+  .ysp-hero::after { height: 32px; }
+  .ysp-band { padding: 40px 14px; }
+  .ysp-grid { grid-template-columns: 1fr; gap: 26px; }
+  .ysp-grid > .ysp-media { order: -1; }          /* na mobilu obrázek vždy nad textem */
+  .ysp-hero .ysp-grid > .ysp-media { order: 0; } /* kromě úvodu: tam nejdřív nadpis */
+  .ysp-img--cover { height: 340px; }
+  .ysp .ysp-h1 { font-size: 40px !important; }
+  .ysp .ysp-sub { font-size: 22px !important; }
+  .ysp .ysp-h2 { font-size: 28px !important; }
+  .ysp .ysp-display { font-size: 38px !important; }
+  .ysp-stats { gap: 10px; }
+  .ysp-stat-num { font-size: 40px; }
+  .ysp-stat-label { font-size: 15px; }
+}
