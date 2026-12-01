@@ -13,7 +13,7 @@ Adresa: `https://zooroots-cyber.github.io/yogastory-assets/<cesta k souboru>`
 | `js/yogastory-upsell-kosik.js` | Upsell v košíku |
 | `js/yoga-story-posthog-shoptet-tracking-v1.4.js` | Měření PostHog |
 | `js/kontrola-emailu-shoptet.js` | Kontrola e-mailu v pokladně |
-| `js/ys-hodnoceni.js` | Hvězdičky u výhodných balení z hodnocení produktů v balení |
+| `js/ys-hodnoceni.js` | Výhodná balení: hvězdičky a recenze sloučené z produktů v balení |
 
 ## Pravidla
 - Názvy souborů neměnit, Shoptet na ně odkazuje.
