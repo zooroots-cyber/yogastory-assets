@@ -157,9 +157,9 @@
       var c = agg.querySelector('[itemprop="ratingCount"]');
       v = v && num(v.getAttribute('content')); c = c && num(c.getAttribute('content'));
       if (v !== null && c) return { v: v, c: c };
-      return { v: 0, c: 0 };
     }
-    return readWrapper(document.querySelector('.p-detail-info .stars-wrapper'));
+    // Bez aggregateRating balení vlastní hodnocení nemá.
+    return { v: 0, c: 0 };
   }
 
   function productId() {
@@ -382,7 +382,10 @@
   function renderTabCount(r) {
     var links = document.querySelectorAll('a.shp-tab-link[href="#ratingTab"]');
     for (var i = 0; i < links.length; i++) {
-      links[i].textContent = links[i].textContent.replace(/\(\s*\d+\s*\)/, '(' + r.c + ')');
+      var txt = links[i].textContent.trim();
+      links[i].textContent = /\(\s*\d+\s*\)/.test(txt)
+        ? txt.replace(/\(\s*\d+\s*\)/, '(' + r.c + ')')
+        : txt + ' (' + r.c + ')';
     }
   }
 
