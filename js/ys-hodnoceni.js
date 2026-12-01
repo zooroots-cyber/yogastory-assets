@@ -1,5 +1,5 @@
 /* ===================================================================
-   Yoga Story – hodnocení produktů v1.1 (1. 12. 2026)
+   Yoga Story – hodnocení produktů v1.2 (1. 12. 2026)
 
    Co dělá:
    1. Produkt bez hodnocení: na detailu skryje šedé hvězdičky
@@ -17,6 +17,10 @@
       hodnocení k balení jako dosud.
    4. Strukturovaná data (pro Google) se nemění. Převzaté recenze
       nemají značky schema.org, takže je Google nepřipíše balení.
+   5. Košík (novinka v1.2): pod tlačítkem Pokračovat jeden řádek
+      „★★★★★ 5,0 · 254 hodnocení obchodu“. Je až pod tlačítkem, takže
+      ho neposune, a tlačítka se nijak nedotýká. Odkaz otevře
+      Hodnocení obchodu v novém okně, aby zákazník neodešel z košíku.
 
    Souhrny hodnocení se ukládají na 6 hodin do prohlížeče.
    Recenze se načítají až po načtení stránky.
@@ -496,11 +500,63 @@
     }
   }
 
+  /* ---------- 5. Košík: hodnocení obchodu pod tlačítkem Pokračovat ---------- */
+  var SHOP_URL = '/hodnoceni-obchodu/';
+
+  function fetchShop() {
+    var cache = cacheGet();
+    if (cache.__shop) return Promise.resolve(cache.__shop);
+    return fetch(SHOP_URL, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var inner = doc.querySelector('.rate-average-inner');
+        var v = inner && num((inner.querySelector('.rate-average') || {}).textContent);
+        var m = inner && (inner.querySelector('.stars-label') || {}).textContent;
+        m = m && m.match(/(\d[\d\s\u00a0]*)/);
+        var r = { v: v || 0, c: m ? num(m[1]) : 0 };
+        if (r.c) { var c = cacheGet(); c.__shop = r; cacheSet(c); }
+        return r;
+      })
+      .catch(function () { return null; });
+  }
+
+  function cartTrust(r) {
+    var ns = document.querySelector('.next-step--cart');
+    if (!ns || !r || !r.c || !r.v) return;
+    var next = ns.nextElementSibling;
+    if (next && next.classList.contains('ys-cart-trust')) return;
+    var on = Math.round(r.v), stars = '';
+    for (var i = 1; i <= 5; i++) stars += i <= on ? '★' : '<span class="ys-cart-trust__off">★</span>';
+    var p = document.createElement('p');
+    p.className = 'ys-cart-trust';
+    p.innerHTML = '<span class="ys-cart-trust__stars" aria-hidden="true">' + stars + '</span> ' +
+      '<strong>' + fmt(r.v) + '</strong><span aria-hidden="true"> · </span>' +
+      '<a href="' + SHOP_URL + '" target="_blank" rel="noopener">' + r.c + ' hodnocení obchodu</a>' +
+      '<span class="sr-only"> Průměrné hodnocení obchodu je ' + fmt(r.v) + ' z 5.</span>';
+    ns.parentNode.insertBefore(p, ns.nextSibling);
+  }
+
+  function runCart() {
+    if (!/^\/kosik\/?$/.test(location.pathname)) return;
+    fetchShop().then(function (r) {
+      if (!r) return;
+      cartTrust(r);
+      // Shoptet při změně košíku souhrn překreslí, řádek pak vrátíme.
+      var t;
+      new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(function () { cartTrust(r); }, 150);
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+  }
+
   function run() {
     var b = document.body;
     if (!b) return;
     if (b.classList.contains('type-detail')) { hideEmpty(); renderDetail(); }
     renderListing();
+    runCart();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

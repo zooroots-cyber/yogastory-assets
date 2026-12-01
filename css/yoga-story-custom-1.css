@@ -895,3 +895,10 @@ a.ysb:visited {
 /* Výhodná balení: u převzatých recenzí je vidět, ke kterému produktu patří */
 .ys-vote-product { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #777; }
 .ys-rating-note { margin: 0 0 16px; color: #555; }
+/* Košík: hodnocení obchodu pod tlačítkem Pokračovat (ys-hodnoceni.js v1.2) */
+.ys-cart-trust { margin: 12px 0 0; text-align: center; font-size: 14px; line-height: 1.4; color: #555; }
+.ys-cart-trust__stars { color: #F0B556; font-size: 15px; letter-spacing: 1px; }
+.ys-cart-trust__off { color: #d9d9d9; }
+.ys-cart-trust strong { color: #333; }
+.ys-cart-trust a { color: inherit; text-decoration: underline; }
+@media (min-width: 992px) { .ys-cart-trust { text-align: right; } }
