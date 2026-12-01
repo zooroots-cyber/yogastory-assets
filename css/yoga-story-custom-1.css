@@ -892,3 +892,6 @@ a.ysb:visited {
 .stars-wrapper.ys-set-rating {
   display: flex !important;
 }
+/* Výhodná balení: u převzatých recenzí je vidět, ke kterému produktu patří */
+.ys-vote-product { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #777; }
+.ys-rating-note { margin: 0 0 16px; color: #555; }

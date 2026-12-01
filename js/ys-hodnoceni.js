@@ -9,11 +9,12 @@
    2. Výhodné balení: u názvu na detailu i v kartách výpisu ukáže
       hvězdičky spočítané z hodnocení produktů v balení
       (vážený průměr podle počtu hodnocení, včetně hodnocení balení).
-   3. Výhodné balení, sekce Hodnocení pod produktem (novinka v1.1):
-      souhrn a sloupce 5–1 hvězdiček sečte za balení i produkty v něm
-      a výpis recenzí sloučí a seřadí od nejnovějších. U každé recenze
-      je štítek, ke kterému produktu patří. Formulář pro nové hodnocení
-      zůstává a ukládá hodnocení k balení jako dosud.
+   3. Výhodné balení, recenze (novinka v1.1): blok „Hodnocení produktu“
+      hned pod produktem i záložka Recenze ukazují sloučené recenze
+      balení a produktů v něm, od nejnovějších. Souhrn a sloupce 5–1
+      hvězdiček se sečtou. U každé recenze je napsáno, ke kterému
+      produktu patří. Formulář „Přidat hodnocení“ zůstává a ukládá
+      hodnocení k balení jako dosud.
    4. Strukturovaná data (pro Google) se nemění. Převzaté recenze
       nemají značky schema.org, takže je Google nepřipíše balení.
 
@@ -263,14 +264,113 @@
       imgs[j].loading = 'lazy';
     }
 
+    var nameEl = v.querySelector('.vote-name');
+    var textEl = v.querySelector('.vote-content');
+    var data = {
+      name: nameEl ? nameEl.textContent.trim() : '',
+      score: v.querySelectorAll('.vote-rating .star-on').length,
+      date: t ? t.textContent.trim() : '',
+      text: textEl ? textEl.textContent.trim() : '',
+      label: label
+    };
+
     var summary = v.querySelector('.vote-summary');
-    if (summary) {
-      var tag = document.createElement('span');
-      tag.className = 'ys-vote-product';
-      tag.textContent = label;
-      summary.appendChild(tag);
+    if (summary) summary.appendChild(tagNode(label));
+    return { ts: ts, node: document.importNode(v, true), data: data };
+  }
+
+  function tagNode(label) {
+    var tag = document.createElement('span');
+    tag.className = 'ys-vote-product';
+    tag.textContent = 'Produkt: ' + label;
+    return tag;
+  }
+
+  /* ---------- 3b. Detail balení: blok hodnocení pod produktem ----------
+     Blok #product-rating-widget skládá šablona Merkur z hodnocení balení.
+     Přepíšeme souhrn a karty sloučenými recenzemi a slider spustíme znovu
+     se stejným nastavením, jaké šablona používá u ostatních produktů. */
+  var WIDGET_CARDS = 20;
+  var SLICK = {
+    slidesToShow: 2, slidesToScroll: 1, infinite: true, dots: false, arrows: true,
+    speed: 300, adaptiveHeight: false,
+    responsive: [{ breakpoint: 1200, settings: { slidesToShow: 2 } }, { breakpoint: 768, settings: { slidesToShow: 1 } }],
+    prevArrow: '<button type="button" class="slick-prev prw-arrow prw-arrow-prev" aria-label="Předchozí"></button>',
+    nextArrow: '<button type="button" class="slick-next prw-arrow prw-arrow-next" aria-label="Další"></button>'
+  };
+
+  function waitFor(sel, ms) {
+    return new Promise(function (resolve) {
+      var start = Date.now();
+      (function tick() {
+        var el = document.querySelector(sel);
+        if (el || Date.now() - start > ms) return resolve(el);
+        setTimeout(tick, 250);
+      })();
+    });
+  }
+
+  function createWidget() {
+    var tabs = document.querySelector('.p-detail-tabs-wrapper');
+    if (!tabs) return null;
+    var w = document.createElement('section');
+    w.id = 'product-rating-widget';
+    var extra = (document.body.className.match(/\bprw-[\w-]+/g) || [])
+      .filter(function (c) { return c !== 'prw-customized'; }).join(' ');
+    w.className = 'prw-container prw-placement-before_tabs ' + extra;
+    w.setAttribute('role', 'region');
+    w.setAttribute('aria-label', 'Hodnocení produktu');
+    w.innerHTML = '<div class="homepage-group-title h4">Hodnocení produktu</div>' +
+      '<div class="prw-eval-stars"><div class="rate-average-inner"><span class="rate-average" aria-hidden="true"></span>' +
+      '<span class="rate-star-wrap"><span class="stars"></span> <span class="stars-label"></span></span></div></div>' +
+      '<div class="prw-reviews-slider shop-eval prw-no-slider"></div>' +
+      '<div class="prw-button-wrap shop-stat-all"><a class="btn btn-secondary prw-button" href="#ratingTab" data-toggle="tab" data-external="1" data-force-scroll="1">Přečíst další recenze</a></div>';
+    tabs.parentNode.insertBefore(w, tabs);
+    return w;
+  }
+
+  function widgetCard(d) {
+    return '<article class="vote-wrap"><div class="vote-header"><span class="vote-summary">' +
+      '<span class="vote-name vote-name--nowrap vote-author"><span>' + esc(d.name) + '</span></span>' +
+      '<span class="vote-rating"><span class="stars">' + starsHtml(d.score, 'Hodnocení produktu je ' + d.score + ' z 5 hvězdiček.') + '</span>' +
+      '<span class="vote-delimeter" aria-hidden="true"></span><span class="vote-time vote-date">' + esc(d.date) + '</span></span>' +
+      '<span class="ys-vote-product">Produkt: ' + esc(d.label) + '</span>' +
+      '</span></div><div class="vote-content vote-text">' + esc(d.text) + '</div></article>';
+  }
+
+  function renderWidget(r, all, ownCount) {
+    // Bez vlastních hodnocení šablona blok nevytvoří, jinak na něj chvíli počkáme.
+    waitFor('#product-rating-widget', ownCount ? 8000 : 0).then(function (w) {
+      w = w || createWidget();
+      if (!w) return;
+      var title = w.querySelector('.homepage-group-title');
+      if (title) title.textContent = LIST_HEADING;
+      var avg = w.querySelector('.prw-eval-stars .rate-average');
+      var st = w.querySelector('.prw-eval-stars .stars');
+      var lb = w.querySelector('.prw-eval-stars .stars-label');
+      if (avg) avg.textContent = fmt(r.v);
+      if (st) st.innerHTML = starsHtml(r.v, srAvg(r.v));
+      if (lb) lb.textContent = r.c + ' hodnocení';
+
+      var slider = w.querySelector('.prw-reviews-slider');
+      if (!slider) return;
+      var $ = window.jQuery;
+      if ($ && slider.classList.contains('slick-initialized')) { try { $(slider).slick('unslick'); } catch (e) {} }
+      var withText = all.filter(function (x) { return x.data && x.data.text; }).slice(0, WIDGET_CARDS);
+      slider.innerHTML = withText.map(function (x) { return widgetCard(x.data); }).join('');
+      if ($ && $.fn && $.fn.slick && withText.length > 2) {
+        slider.classList.remove('prw-no-slider');
+        try { $(slider).slick(SLICK); } catch (e) { slider.classList.add('prw-no-slider'); }
+      }
+      w.classList.add('ys-set-widget');
+    });
+  }
+
+  function renderTabCount(r) {
+    var links = document.querySelectorAll('a.shp-tab-link[href="#ratingTab"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].textContent = links[i].textContent.replace(/\(\s*\d+\s*\)/, '(' + r.c + ')');
     }
-    return { ts: ts, node: document.importNode(v, true) };
   }
 
   function renderList(all) {
@@ -337,8 +437,13 @@
       // Recenze: balení + produkty v balení (každý produkt jen jednou).
       var sources = [{ id: id, label: set.self }];
       items.forEach(function (it, i) { if (it.id) sources.push({ id: it.id, label: set.items[i].name }); });
+      renderTabCount(r);
       return Promise.all(sources.map(function (s) { return fetchReviews(s.id, s.label); }))
-        .then(function (lists) { renderList([].concat.apply([], lists)); });
+        .then(function (lists) {
+          var all = [].concat.apply([], lists);
+          renderList(all);
+          renderWidget(r, all, own.c);
+        });
     });
   }
 
