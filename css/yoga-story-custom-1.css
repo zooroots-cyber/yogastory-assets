@@ -880,3 +880,15 @@ a.ysb:visited {
   .ysp-stat-num { font-size: 40px; }
   .ysp-stat-label { font-size: 15px; }
 }
+
+/* ===== Hodnocení: skrýt šedé hvězdičky u produktů bez hodnocení (1. 12. 2026) =====
+   Týká se jen hvězdiček a počtu hodnocení u názvu produktu a v kartách výpisu.
+   Záložka Hodnocení s formulářem „Přidat hodnocení“ zůstává beze změny
+   (používá jiné prvky, .rate-wrapper). Sady doplňuje ys-hodnoceni.js. */
+.stars-wrapper:not(:has(.star-on, .star-half)),
+.stars-wrapper.ys-no-rating {
+  display: none !important;
+}
+.stars-wrapper.ys-set-rating {
+  display: flex !important;
+}
