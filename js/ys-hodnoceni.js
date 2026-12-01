@@ -49,7 +49,7 @@
   var INCLUDE_OWN = true;            // započítat i vlastní hodnocení balení
   var CACHE_KEY = 'ys-hodnoceni-v2';
   var CACHE_TTL = 6 * 60 * 60 * 1000;
-  var SET_LABEL = 'hodnocení produktů v balení';
+  var SET_LABEL = 'hodnocení';
   var LIST_HEADING = 'Hodnocení produktů v balení';
   var PAGE = 20;                     // kolik recenzí ukázat najednou
   var MAX_PAGES = 10;                // pojistka: max. 200 recenzí na produkt
