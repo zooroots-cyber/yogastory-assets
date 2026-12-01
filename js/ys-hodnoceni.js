@@ -149,6 +149,19 @@
   }
   function srAvg(v) { return 'Průměrné hodnocení produktů v balení je ' + fmt(v) + ' z 5 hvězdiček.'; }
 
+  // Vlastní hodnocení balení ze strukturovaných dat Shoptetu (ta neměníme).
+  function readOwn() {
+    var agg = document.querySelector('.p-detail [itemprop="aggregateRating"]');
+    if (agg) {
+      var v = agg.querySelector('[itemprop="ratingValue"]');
+      var c = agg.querySelector('[itemprop="ratingCount"]');
+      v = v && num(v.getAttribute('content')); c = c && num(c.getAttribute('content'));
+      if (v !== null && c) return { v: v, c: c };
+      return { v: 0, c: 0 };
+    }
+    return readWrapper(document.querySelector('.p-detail-info .stars-wrapper'));
+  }
+
   function productId() {
     try {
       var dl = window.dataLayer || [];
@@ -415,8 +428,7 @@
     var id = productId();
     var set = id && SETS[id];
     if (!set) return;
-    var wrappers = document.querySelectorAll('.p-detail-info .stars-wrapper');
-    var own = readWrapper(wrappers[0]);
+    var own = readOwn();
     var ownHist = readHist(document);
 
     Promise.all(set.items.map(function (x) { return fetchRating(x.url); })).then(function (items) {
