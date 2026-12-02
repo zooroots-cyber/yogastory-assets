@@ -14,6 +14,7 @@ Adresa: `https://zooroots-cyber.github.io/yogastory-assets/<cesta k souboru>`
 | `js/yoga-story-posthog-shoptet-tracking-v1.4.js` | Měření PostHog |
 | `js/kontrola-emailu-shoptet.js` | Kontrola e-mailu v pokladně |
 | `js/ys-hodnoceni.js` | Výhodná balení: hvězdičky a recenze sloučené z produktů v balení |
+| `js/ys-doruceni-lista-v2.js` | Vánoční lišta nad hlavičkou (termín doručení do Vánoc), sama se schová 21. 12. v 11:30 |
 
 ## Pravidla
 - Názvy souborů neměnit, Shoptet na ně odkazuje.
