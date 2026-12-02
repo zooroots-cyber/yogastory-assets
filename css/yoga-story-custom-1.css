@@ -97,16 +97,6 @@ a.login-btn {
   border-radius: 30px;
 }
 
-/* Trvalé zobrazení pole pro slevový kupon */
-.discount-coupon:not(.uplatneno) form {
-  display: block;
-  margin-top: 0;
-}
-
-.kupon-odkaz {
-  display: none;
-}
-
 iframe {
   border: none;
 }
