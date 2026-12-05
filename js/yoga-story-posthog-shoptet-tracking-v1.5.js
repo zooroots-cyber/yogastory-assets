@@ -464,8 +464,7 @@
             seen[code] = true;
             offers.push({
                 code: code,
-                offerId: cleanText(element.getAttribute('data-offer'), 50),
-                price: numberValue(element.getAttribute('data-price'))
+                offerId: cleanText(element.getAttribute('data-offer'), 50)
             });
         });
         return offers;
@@ -494,7 +493,8 @@
         var complete = true;
         offers.forEach(function (offer) {
             if (offer.offerId && offerIds.indexOf(offer.offerId) === -1) offerIds.push(offer.offerId);
-            var price = placement === 'cart_services' ? offer.price : prices[offer.code];
+            // data-price u sluzeb nesedi s cenou v kosiku (39 vs. 49 Kc), proto ji nepouzivame.
+            var price = placement === 'cart_services' ? null : prices[offer.code];
             if (typeof price === 'number') value += price; else complete = false;
         });
         var metrics = cartMetrics(layer, previousCart);
@@ -542,7 +542,8 @@
         var code = cleanText(checkbox.getAttribute('data-code'), 100);
         if (!code || quantityInCart(code) > 0) return;
         markUpsellPending(code, 1);
-        var price = numberValue(checkbox.getAttribute('data-price'));
+        // Skutecnou cenu sluzby nese nasledna udalost 'product added' a objednavka.
+        var price = null;
         capture('upsell_add', {
             upsell_provider: UPSELL_PROVIDER,
             upsell_placement: 'cart_services',
