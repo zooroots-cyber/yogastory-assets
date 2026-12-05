@@ -15,7 +15,7 @@ Adresa: `https://zooroots-cyber.github.io/yogastory-assets/<cesta k souboru>`
 | `js/kontrola-emailu-shoptet.js` | Kontrola e-mailu v pokladně |
 | `js/ys-hodnoceni.js` | Výhodná balení: hvězdičky a recenze sloučené z produktů v balení |
 | `js/ys-doruceni-lista-v2.js` | Vánoční lišta nad hlavičkou (termín doručení do Vánoc), sama se schová 21. 12. v 11:30 |
-| `js/ys-foto-telefon.js` | Kulatá fotka Jany Králové místo ikonky telefonu v horní liště a mobilní hlavičce |
+| `js/ys-foto-telefon.js` | Kulatá fotka Jany Králové místo ikonky telefonu v horní liště a mobilní hlavičce; na desktopu za číslem otevírací doba (Po–Ne: 9–17) |
 
 ## Pravidla
 - Názvy souborů neměnit, Shoptet na ně odkazuje.
