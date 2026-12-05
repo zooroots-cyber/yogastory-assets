@@ -11,7 +11,7 @@ Adresa: `https://zooroots-cyber.github.io/yogastory-assets/<cesta k souboru>`
 | `js/yoga-story-dvojbalik-v4.js` | Akce DVOJBALIK (lišta, ceny, kód) |
 | `js/ys-sticky-kosik.js` | Plovoucí tlačítko do košíku |
 | `js/yogastory-upsell-kosik.js` | Upsell v košíku |
-| `js/yoga-story-posthog-shoptet-tracking-v1.4.js` | Měření PostHog |
+| `js/yoga-story-posthog-shoptet-tracking-v1.5.js` | Měření PostHog (v1.5: i doplněk Upsell od Těžké váhy v košíku) |
 | `js/kontrola-emailu-shoptet.js` | Kontrola e-mailu v pokladně |
 | `js/ys-hodnoceni.js` | Výhodná balení: hvězdičky a recenze sloučené z produktů v balení |
 | `js/ys-doruceni-lista-v2.js` | Vánoční lišta nad hlavičkou (termín doručení do Vánoc), sama se schová 21. 12. v 11:30 |

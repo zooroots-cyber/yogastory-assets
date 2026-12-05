@@ -1,4 +1,7 @@
-/* Yoga Story: PostHog ecommerce tracking for Shoptet, version 1.4.
+/* Yoga Story: PostHog ecommerce tracking for Shoptet, version 1.5.
+ * v1.5: measures the Shoptet add-on "Upsell" (Tezka vaha, upsell.tezkavaha.cz) in the cart:
+ * upsell_view (offer rendered), upsell_add (item added from the offer),
+ * upsell_order (every order; upsell_added says whether it contains an upsell item).
  * Requires posthog.init with: cookieless_mode: 'on_reject',
  * opt_out_capturing_by_default: true, person_profiles: 'never'.
  * Before a choice and after rejection PostHog measures cookieless; after analytics
@@ -40,6 +43,8 @@
     var UPSELL_STORAGE_KEY = 'ys_cart_upsell_attribution_v1';
     var UPSELL_WINDOW_MS = 24 * 60 * 60 * 1000;
     var upsellState = readUpsellState();
+    var UPSELL_PROVIDER = 'shoptet_upsell_tezkavaha';
+    var upsellViewsSent = {};
 
     // Trvale uloziste cteme a zapisujeme jen pri analytics === 'granted'.
     // Pri odmitnuti/neznamem souhlasu zustava zakladni cookieless mereni.
@@ -407,7 +412,159 @@
             }
         });
         var key = priceId ? 'pid:' + priceId : 'code:' + code;
-        pendingUpsellClicks[key] = { quantityBefore: before, startedAt: Date.now() };
+        pendingUpsellClicks[key] = { quantityBefore: before, startedAt: Date.now(), amount: 1 };
+    }
+
+    // v1.5: doplnek Upsell (Tezka vaha). Dlazdice v kosiku posilaji udalost
+    // UpsellAddonAddedToCart (jeste pred aktualizaci kosiku), sluzby
+    // (zaskrtavatka „Spechate na balicek?“) zadnou udalost neposilaji.
+    function quantityInCart(code) {
+        var quantity = 0;
+        mapValues(previousCart).forEach(function (item) {
+            if (item.product_code === code) quantity += item.quantity;
+        });
+        return quantity;
+    }
+
+    function markUpsellPending(code, amount) {
+        pendingUpsellClicks['code:' + code] = {
+            quantityBefore: quantityInCart(code),
+            startedAt: Date.now(),
+            amount: amount > 0 ? amount : 1
+        };
+    }
+
+    function upsellOfferPrices(detail) {
+        var prices = {};
+        var groups = [];
+        if (detail && detail.products && detail.products.cart) groups.push(detail.products.cart);
+        if (detail && Array.isArray(detail.offers)) groups.push(detail);
+        groups.forEach(function (group) {
+            (Array.isArray(group.offers) ? group.offers : []).forEach(function (entry) {
+                var addons = entry && entry.offer && entry.offer.addons;
+                if (!addons || typeof addons !== 'object') return;
+                Object.keys(addons).forEach(function (code) {
+                    var price = numberValue(addons[code] && addons[code].current_price_numeric);
+                    if (price !== null) prices[cleanText(code, 100)] = price;
+                });
+            });
+        });
+        return prices;
+    }
+
+    function addonOffersInDom(placement) {
+        var selector = placement === 'cart_services'
+            ? '.up-cart-services-slot .up-cart-services-checkbox[data-code]'
+            : '.up-cart-offers-slot .up-product-add-to-cart [data-code]';
+        var offers = [];
+        var seen = {};
+        Array.prototype.forEach.call(document.querySelectorAll(selector), function (element) {
+            var code = cleanText(element.getAttribute('data-code'), 100);
+            if (!code || seen[code]) return;
+            seen[code] = true;
+            offers.push({
+                code: code,
+                offerId: cleanText(element.getAttribute('data-offer'), 50),
+                price: numberValue(element.getAttribute('data-price'))
+            });
+        });
+        return offers;
+    }
+
+    function captureAddonView(placement, detail, attempt) {
+        var layer = getLayer();
+        if (!layer || layer.pageType !== 'cart') return;
+        if (!window.posthog || typeof window.posthog.capture !== 'function') {
+            // Doplnek muze vykreslit nabidku driv, nez se nacte PostHog.
+            if ((attempt || 0) < 20) {
+                window.setTimeout(function () { captureAddonView(placement, detail, (attempt || 0) + 1); }, 500);
+            }
+            return;
+        }
+        var offers = addonOffersInDom(placement);
+        if (!offers.length) return;
+        var prices = upsellOfferPrices(detail);
+        var codes = offers.map(function (offer) { return offer.code; });
+        var key = placement + '|' + codes.slice().sort().join(',');
+        // Doplnek prekresluje nabidku po kazde zmene kosiku; stejnou sadu posleme jednou.
+        if (upsellViewsSent[key]) return;
+        upsellViewsSent[key] = true;
+        var offerIds = [];
+        var value = 0;
+        var complete = true;
+        offers.forEach(function (offer) {
+            if (offer.offerId && offerIds.indexOf(offer.offerId) === -1) offerIds.push(offer.offerId);
+            var price = placement === 'cart_services' ? offer.price : prices[offer.code];
+            if (typeof price === 'number') value += price; else complete = false;
+        });
+        var metrics = cartMetrics(layer, previousCart);
+        capture('upsell_view', {
+            upsell_provider: UPSELL_PROVIDER,
+            upsell_placement: placement,
+            upsell_items: codes,
+            upsell_count: codes.length,
+            upsell_offer_ids: offerIds,
+            upsell_offered_value: complete ? value : null,
+            cart_value: metrics.cart_value,
+            items_count: metrics.items_count,
+            amount_to_free_shipping: metrics.amount_to_free_shipping
+        });
+    }
+
+    function onAddonAddedToCart(event) {
+        var detail = event && event.detail || {};
+        var code = cleanText(detail.code, 100);
+        if (!code) return;
+        var amount = numberValue(detail.amount) || 1;
+        markUpsellPending(code, amount);
+        var placement = cleanText(detail.placement, 40) || 'cart';
+        var price = upsellLastPrices[code];
+        capture('upsell_add', {
+            upsell_provider: UPSELL_PROVIDER,
+            upsell_placement: placement,
+            upsell_location: cleanText(detail.location, 40),
+            product_code: code,
+            parent_product_code: cleanText(detail.parentProductCode, 100) || null,
+            upsell_offer_id: detail.offerId != null ? cleanText(detail.offerId, 50) : null,
+            quantity: amount,
+            price: typeof price === 'number' ? price : null,
+            value: typeof price === 'number' ? price * amount : null
+        });
+    }
+
+    function onAddonServiceClick(event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        // Klik na stitek vyvola i klik na zaskrtavatko, merime jen ten.
+        // Stav je v teto fazi uz prepnuty: checked = zakaznik sluzbu pridava.
+        var checkbox = target.closest('.up-cart-services-checkbox[data-code]');
+        if (!checkbox || !checkbox.checked) return;
+        var code = cleanText(checkbox.getAttribute('data-code'), 100);
+        if (!code || quantityInCart(code) > 0) return;
+        markUpsellPending(code, 1);
+        var price = numberValue(checkbox.getAttribute('data-price'));
+        capture('upsell_add', {
+            upsell_provider: UPSELL_PROVIDER,
+            upsell_placement: 'cart_services',
+            upsell_location: 'cart',
+            product_code: code,
+            parent_product_code: null,
+            upsell_offer_id: cleanText(checkbox.getAttribute('data-offer'), 50) || null,
+            quantity: 1,
+            price: price,
+            value: price
+        });
+    }
+
+    var upsellLastPrices = {};
+    function onAddonCartRendered(event) {
+        var prices = upsellOfferPrices(event && event.detail);
+        Object.keys(prices).forEach(function (code) { upsellLastPrices[code] = prices[code]; });
+        captureAddonView('cart', event && event.detail);
+    }
+
+    function onAddonServicesRendered(event) {
+        captureAddonView('cart_services', event && event.detail);
     }
 
     function pendingUpsellKey(item) {
@@ -429,7 +586,7 @@
         if (difference > 0 && pending && item.quantity > pending.quantityBefore) {
             // Tlacitko doporuceni pridava jeden kus. Soubezne zmeny mnozstvi
             // nesmi umele zvysit pocet kusu pripsanych doporuceni.
-            var attributed = Math.min(1, difference, item.quantity - pending.quantityBefore);
+            var attributed = Math.min(pending.amount || 1, difference, item.quantity - pending.quantityBefore);
             var existing = upsellState.products[code];
             upsellState.products[code] = {
                 quantity: (existing ? existing.quantity : 0) + attributed,
@@ -555,7 +712,7 @@
             var attribution = marketingProperties();
             Object.keys(attribution).forEach(function (key) { payload[key] = attribution[key]; });
         }
-        payload.analytics_version = 'ys_shoptet_v1_4';
+        payload.analytics_version = 'ys_shoptet_v1_5';
         payload.page_type = cleanText(layer.pageType, 60);
         payload.currency = cleanText(
             payload.currency || layer.currency || 'CZK',
@@ -1034,6 +1191,22 @@
             observedAt: properties.order_observed_at,
             attributed: properties.utm_available
         };
+        // v1.5: souhrn za kazdou objednavku (jako drivejsi upsell_order),
+        // aby slo pocitat podil objednavek s upsellem.
+        capture('upsell_order', {
+            upsell_provider: UPSELL_PROVIDER,
+            upsell_placement: 'cart',
+            upsell_added: upsellItems.length > 0,
+            upsell_items: upsellCodes,
+            upsell_quantity: upsellQuantity,
+            upsell_value: completeUpsellPrices ? upsellValue : null,
+            order_value: properties.revenue,
+            upsell_attribution: 'same_tab_confirmed_cart_add',
+            upsell_attribution_persisted: analyticsConsent === 'granted',
+            order_reference_hash: referenceHash,
+            currency: properties.currency,
+            $insert_id: 'ys_upsell_order_summary_' + referenceHash
+        });
         upsellItems.forEach(function (item, index) {
             capture('cart upsell purchased', {
                 source: 'cart_upsell',
@@ -1147,8 +1320,11 @@
     }
 
     // Zachytavaci faze ulozi puvod kliknuti jeste pred obsluhou tlacitka.
-    // Udalosti upsell_view / upsell_add posila sam skript upsellu (yogastory-upsell-kosik.js).
     document.addEventListener('click', rememberUpsellClick, true);
+    document.addEventListener('click', onAddonServiceClick, true);
+    document.addEventListener('UpsellAddonAddedToCart', onAddonAddedToCart);
+    document.addEventListener('UpsellCartRendered', onAddonCartRendered);
+    document.addEventListener('UpsellCartServicesRendered', onAddonServicesRendered);
     document.addEventListener('ShoptetDataLayerUpdated', scheduleCartUpdate);
     document.addEventListener('ShoptetCartUpdated', scheduleCartUpdate);
 
